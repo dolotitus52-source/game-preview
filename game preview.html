@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<canvas id="c" width="500" height="300"></canvas>
+
+<script>
+const c = document.getElementById("c");
+const ctx = c.getContext("2d");
+
+let x = 230;
+let y = 260;
+let size = 40;
+let vx = 0;
+let vy = 0;
+
+let left = false;
+let right = false;
+let up = false;
+
+document.addEventListener("keydown", e => {
+    if (e.key === "ArrowLeft") left = true;
+    if (e.key === "ArrowRight") right = true;
+    if (e.key === "ArrowUp") up = true;
+});
+// Added event listener for keyup to top movement when key is released
+document.addEventListener("keyup", e => {
+    if (e.key === "ArrowLeft") left = false;
+    if (e.key === "ArrowRight") right = false;
+    if (e.key === "ArrowUp") up = false;
+});
+// I had to modify loop to use request animation frame
+function loop() {
+    vx = 0;
+    if (left) vx = -3;
+    if (right) vx = 3;
+
+    if (up && y === 260) vy = -8;
+
+    vy += 0.4;
+
+    x += vx;
+    y += vy;
+
+    if (x < 0) x = 0;
+    if (x > c.width - size) x = c.width - size;
+    if (y > 260) {
+        y = 260;
+        vy = 0;
+    }
+
+    ctx.clearRect(0, 0, c.width, c.height);
+    ctx.fillRect(x, y, size, size);
+// I added animation frame to make it smoother
+    requestAnimationFrame(loop);
+}
+
+loop();
+</script>
+
+</body>
+</html>
